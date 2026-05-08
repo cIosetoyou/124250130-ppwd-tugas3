@@ -2,7 +2,7 @@
 include 'koneksi.php';
 if(isset($_GET['aksi']) && $_GET['aksi'] == 'signup'){
     mysqli_query($connect, "INSERT INTO user(username, email, password) VALUES ('{$_POST['username']}' , '{$_POST['email']}' , '{$_POST['password']}')" );
-    header('Location: dashboard.php');
+    header('Location: login.php');
 }
  
 ?>

@@ -1,3 +1,32 @@
+<?php
+include 'koneksi.php';
+$query = mysqli_query($connect, "SELECT * from user");
+    session_start();
+$login_sukses = false;
+
+if(isset($_GET['aksi']) && $_GET['aksi'] == 'login'){
+    while ($user = mysqli_fetch_assoc($query)) {
+        if($user['username'] == $_POST['username'] && $user['password'] == $_POST['password']){
+            $_SESSION['userID'] = $user['userID'];
+            $login_sukses = true;
+            break;
+        }
+    }
+
+    if($login_sukses){
+        header("Location: dashboard.php");
+        exit();
+    } else {
+        echo "Username atau password salah!";
+    }
+}
+
+
+
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,10 +52,10 @@
             <p>Find your world with unpredictable!</p>
         </div>
 
-        <form action="blank.php" method="POST">
+        <form action="login.php?aksi=login" method="POST">
             <div class="input-form">
-                <label for="email">Email Adress</label>
-                <input type="email" name="email"  placeholder="type your email">
+                <label for="username">username</label>
+                <input type="username" name="username"  placeholder="type your username">
             </div>
             <div class="input-form">
                 <label for="password">Password</label>
@@ -39,6 +68,7 @@
             <button type="submit" name="submit"class="btn-submit">
                 Submit
             </button>
+                        <p>create new account? <a href="register.php">Register</a></p>
         </form>
     </div>
     

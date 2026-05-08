@@ -2,6 +2,11 @@
 include 'koneksi.php';
 $query = mysqli_query($connect, "SELECT * from films" );
 
+session_start();
+if(!isset($_SESSION['userID'])){
+	header('Location: login.php');
+}
+
 ?>
 
 

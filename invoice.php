@@ -1,11 +1,14 @@
 <?php
-    $price=[
-    	"Mencuri Raden Saleh"=>55000,
-    	"13 Bom di Jakarta"=>50000,
-    	"Jatuh Cinta Seperti di Film-Film"=>40000,
-    	"Pengepungan di Bukin Duri"=>45000,
-    	"Nanti Kita Cerita Tentang Hari Ini"=>40000
-    ];
+include 'koneksi.php';
+$query = mysqli_query($connect, "SELECT * FROM pemesanan ORDER BY pesanID DESC LIMIT 1");
+$data = mysqli_fetch_assoc($query);
+
+if(isset($_GET['aksi'])&& $_GET['aksi']=='hapus'){
+	mysqli_query($connect,"DELETE FROM pemesanan where pesanID = '{$_GET['id']}'");
+	header('Location: berhasil.php?aksi=hapus');
+}
+
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -34,43 +37,44 @@
 				<tr>
 					<td>Nama</td>
 					<td>   :   </td>
-					<td><?= $_POST['name']?></td>
+					<td><?=$data['nama']?></td>
 				</tr>
 				<tr>
 					<td>Email</td>
 					<td>   :   </td>
-					<td><?= $_POST['email']?></td>
+					<td><?=$data['email']?></td>
 				</tr>
 				<tr>
 					<td>Film</td>
 					<td>   :   </td>
-					<td><?= $_POST['film']?></td>
+					<td><?=$data['filmID']?></td>
 				</tr>
 				<tr>
 					<td>Jumlah</td>
 					<td>   :   </td>
-					<td><?= $_POST['jumlah']?></td>
+					<td><?=$data['jumlah']?></td>
 				</tr>
 					<td>Kursi</td>
 					<td>   :   </td>
-					<td><?= $_POST['kursi']?></td>
+					<td><?=$data['kursi']?></td>
 				</tr>
 				<tr>
 					<td>Pembayaran</td>
 					<td>   :   </td>
-					<td><?= $_POST['pembayaran']?></td>
+					<td><?=$data['pembayaran']?></td>
 				</tr>
 				<tr>
 					<td>Total Bayar</td>
 					<td>   :   </td>
-					<td><?php 
-				        	$judul = $_POST['film'];
-            				$banyak = $_POST['jumlah'];
-            				$harga = $price[$judul] * $banyak;
-            echo "Rp " . $harga;?>
-					</td>
+					<td><?=$data['total']?></td>
 				</tr>
 			</table>
+		<a href="edit.php?id=<?=$data['pesanID']?>">
+			<button class="btn-submit">Edit</button>
+			</a>
+		<a href="invoice.php?aksi=hapus">
+			<button class="btn-submit">Hapus</button>
+			</a>
 		<a href="form_pesan.php">
 			<button class="btn-submit">Pesan Lagi</button>
 			</a>

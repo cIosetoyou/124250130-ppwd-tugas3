@@ -1,3 +1,33 @@
+<?php
+session_start();
+include 'koneksi.php';
+$queryUser = mysqli_query($connect, "SELECT * FROM user");
+$id=1;
+$data=mysqli_fetch_assoc($queryUser);
+
+if(!isset($_SESSION['userID'])){
+    header('Location: login.php');
+}
+
+
+if(isset($_GET['aksi'])&&$_GET['aksi']=='tambah'){
+$idFilm= $_POST['film'];
+
+$queryHarga=mysqli_query($connect,"SELECT harga from films where filmID='$idFilm'");
+$film=mysqli_fetch_assoc($queryHarga);
+$jumlah=$_POST['jumlah'];
+$total=$film['harga'] * $jumlah;
+
+
+mysqli_query($connect,"INSERT INTO pemesanan(nama, email, filmID, jumlah, kursi, pembayaran, total) VALUES('{$_POST['name']}','{$_POST['email']}', '{$_POST['film']}','{$_POST['jumlah']}','{$_POST['kursi']}','{$_POST['pembayaran']}', '$total') " );
+
+header('Location: berhasil.php');
+}
+
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -18,24 +48,24 @@
 <body>
     <div class="pesan-container">
         <h2>Form Pemesanan</h2>
-        <form action="berhasil.php" method="POST">
+        <form action="form_pesan.php?aksi=tambah" method="POST">
             <div class="row">
                 <div class="input-group">
                       <label for="name">Nama :</label>
-                      <input type="text" name="name" required>
+                      <input type="text" name="name" value="<?=$data['username']?>" required>
                 </div>
                 <div class="input-group">
                     <label for="email">Email:</label>
-                    <input type="email" name="email" required>
+                    <input type="email" name="email" value="<?=$data['email']?>" required>
                 </div>
             </div>
             <div class="pilih">
                 <p>Film yang ingin dipesan :</p>
-                <label for="film"><input type="radio" name="film" value="Mencuri Raden Saleh"> Mencuri Raden Saleh</label>
-                <label for="film"><input type="radio" name="film" value="13 Bom di Jakarta"> 13 Bom di Jakarta</label>
-                <label for="film"><input type="radio" name="film" value="Jatuh Cinta Seperti di Film-Film"> Jatuh Cinta Seperti di Film-Film</label>
-                <label for="film"><input type="radio" name="film" value="Pengepungan di Bukin Duri"> Pengepungan di Bukin Duri</label>
-                <label for="film"><input type="radio" name="film" value="Nanti Kita Cerita Tentang Hari Ini"> Nanti Kita Cerita Tentang Hari Ini</label>
+                <label for="film"><input type="radio" name="film" value="1"> Mencuri Raden Saleh</label>
+                <label for="film"><input type="radio" name="film" value="2"> 13 Bom di Jakarta</label>
+                <label for="film"><input type="radio" name="film" value="3"> Jatuh Cinta Seperti di Film-Film</label>
+                <label for="film"><input type="radio" name="film" value="4"> Pengepungan di Bukin Duri</label>
+                <label for="film"><input type="radio" name="film" value="5"> Nanti Kita Cerita Tentang Hari Ini</label>
             </div>
             <div class="row">
                 <div class="input-group">

@@ -1,3 +1,11 @@
+<?php
+session_start();
+    if(!isset($_SESSION['userID'])){
+    header('Location: login.php');
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,19 +25,32 @@
     </style>
 </head>
 <body>
+
+<?php if(isset($_GET['aksi'])&&$_GET['aksi']=='hapus'):?>
+        <h1>Pesanan berhasil dihapus!</h1>
+        <p>Pengembalian biaya tiket selanjutnya akan dikirimkan melalui email <br>Cek email secara berkala!</p>
+                <a href="dashboard.php">
+            <button class="btn-submit">Dashboard</button>
+            </a>
+                            <a href="logout.php">
+            <button class="btn-submit">logout</button>
+            </a>
+
+<?php else:?>
     <div class="info">
         <h1>Pemesanan tiket berhasil!</h1>
         <p>Tiket selanjutnya akan dikirimkan melalui email <br>Cek email secara berkala!</p>
-
-        <form action="invoice.php" method="POST">
-            <input type="hidden" name="name" value="<?= $_POST['name']?>">
-            <input type="hidden" name="email" value="<?= $_POST['email']?>">
-            <input type="hidden" name="film" value="<?= $_POST['film']?>">
-            <input type="hidden" name="jumlah" value="<?= $_POST['jumlah']?>">
-            <input type="hidden" name="kursi" value="<?= $_POST['kursi']?>">
-            <input type="hidden" name="pembayaran" value="<?= $_POST['pembayaran']?>">
-            <button type="submit" class="btn-submit" name="success">Invoice</button>
-        </form>
+                <a href="invoice.php">
+            <button class="btn-submit">Lihat invoice</button>
+            </a>
+                        </a>
+                            <a href="logout.php">
+            <button class="btn-submit">logout</button>
+            </a>
     </div>
+
+<?php endif; ?>
+
+
 
 </body>
