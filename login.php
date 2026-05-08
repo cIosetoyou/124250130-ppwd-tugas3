@@ -2,7 +2,7 @@
 include 'koneksi.php';
 $query = mysqli_query($connect, "SELECT * from user");
     session_start();
-$login_sukses = false;
+    $login_sukses = false;
 
 if(isset($_GET['aksi']) && $_GET['aksi'] == 'login'){
     while ($user = mysqli_fetch_assoc($query)) {
